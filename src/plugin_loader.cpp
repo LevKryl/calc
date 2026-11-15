@@ -27,7 +27,7 @@ namespace {
         Fn get(const char* name) const {
             FARPROC p = GetProcAddress(handle_, name);
             if (!p) throw PluginError(std::string("dll does not export ") + name);
-            return reinterpret_cast<Fn>(reinterpret_cast<void*>(p));
+            return reinterpret_cast<Fn>(p);
         }
 
     private:
